@@ -19,10 +19,9 @@ jobs:
         env:
           IPA_URL: ${{ secrets.IPA_URL }}
         run: |
-          TARGET_IPA=$(grep -Eo '[A-Za-z0-9._-]+\.ipa' Makefile | grep -v 'mutube\.ipa' | head -n 1)
-          TARGET_IPA=${TARGET_IPA:-YouTube.ipa}
-          echo "Downloading decrypted IPA to $TARGET_IPA"
-          curl -fL "$IPA_URL" -o "$TARGET_IPA"
+          mkdir -p ipa
+          curl -fL "$IPA_URL" -o "ipa/YouTube_4.54.01_decrypted.ipa"
+          ls -lh ipa/YouTube_4.54.01_decrypted.ipa
 
       - name: Build mutube.ipa
         run: make
